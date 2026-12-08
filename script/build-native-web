@@ -16,12 +16,14 @@ if not (source / 'static/zxing_reader.wasm').is_file():
     parser.error('Missing Sites build; run npm run build first')
 target = ROOT / 'build/native-web'
 target.mkdir(parents=True, exist_ok=True)
-shutil.copytree(source, target, dirs_exist_ok=True)
+(target / 'QRG-offline.html').unlink(missing_ok=True)
+shutil.copytree(source, target, dirs_exist_ok=True, ignore=shutil.ignore_patterns('QRG-offline.html'))
 shutil.copyfile(ROOT / 'native/shared/native.js', target / 'native.js')
 html = (target / 'index.html').read_text(encoding='utf-8')
 entry = '  <script src="/static/site-runtime.js" defer></script>'
 if html.count(entry) != 1:
     raise RuntimeError('Sites script entry changed; review the native build adapter')
+html = ''.join(line for line in html.splitlines(keepends=True) if 'id="download-offline"' not in line)
 html = html.replace(entry, '  <script src="/native.js" defer></script>\n' + entry)
 (target / 'index.html').write_text(html, encoding='utf-8')
 

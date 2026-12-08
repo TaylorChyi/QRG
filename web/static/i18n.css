@@ -13,3 +13,26 @@
   .topbar-controls .theme-control:not(.language-control) .qrg-select-text { max-width: 86px; }
   .workspace-views button { overflow-wrap: anywhere; }
 }
+
+#download-offline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+#download-offline:hover { background: var(--soft-accent); border-color: var(--accent); }
+@media (max-width: 540px) {
+  #download-offline span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 380px) {
+  .topbar:has(#download-offline) .brand-name { display: none; }
+}

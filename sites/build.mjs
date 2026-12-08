@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { writeOfflineApp } from './offline.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -23,7 +24,6 @@ for (const name of ['app.js', 'qr-import.js', 'i18n.js']) {
   }
   await writeFile(destination, source);
 }
-await writeFile(path.join(dist, 'index.html'), html);
 await cp(path.join(root, 'assets/icon.png'), path.join(dist, 'icon.png'));
 await cp(path.join(root, 'node_modules/zxing-wasm/dist/reader/zxing_reader.wasm'), path.join(dist, 'static/zxing_reader.wasm'));
 await build({
@@ -40,5 +40,10 @@ for (const name of ['qrcode', 'dijkstrajs', 'zxing-wasm']) {
 }
 notices.push(`ZXing-C++ and ZXingWasm.cpp\n${await readFile(path.join(root, 'sites/licenses/ZXING-APACHE-2.0.txt'), 'utf8')}`);
 await writeFile(path.join(dist, 'THIRD_PARTY_NOTICES.txt'), notices.join('\n\n'));
+await writeOfflineApp(dist, html, notices.join('\n\n'));
+const onlineHtml = html.replace(/<!-- qrg-online (.+) -->/, '$1');
+if (onlineHtml === html) throw new Error('Missing offline download link in the QRG template.');
+await writeFile(path.join(dist, 'index.html'), onlineHtml);
+
 await writeFile(path.join(dist, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n');
 console.log('Built browser-local QRG in dist/ (HTML, PNG/SVG renderer, QR reader and 8 languages).');

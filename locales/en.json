@@ -1,4 +1,5 @@
 {
+  "下载离线版": "Download offline app",
   "--logo-modules 必须为 1–44 之间的整数": "--logo-modules must be an integer from 1 to 44",
   "--logo-scale 必须大于 0 且不超过 0.25": "--logo-scale must be greater than 0 and no more than 0.25",
   "--size 必须在 64–16384 之间": "--size must be between 64 and 16384",

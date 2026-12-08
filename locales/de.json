@@ -1,4 +1,5 @@
 {
+  "下载离线版": "Offline-Version herunterladen",
   "--logo-modules 必须为 1–44 之间的整数": "--logo-modules muss eine ganze Zahl zwischen 1 und 44 sein",
   "--logo-scale 必须大于 0 且不超过 0.25": "--logo-scale muss größer als 0 und höchstens 0,25 sein",
   "--size 必须在 64–16384 之间": "--size muss zwischen 64 und 16384 liegen",

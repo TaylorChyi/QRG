@@ -1,7 +1,10 @@
 import { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';
 
-// Bundle the reader and host its WASM on this Site. No third-party image service.
-prepareZXingModule({ overrides: { locateFile: path => new URL(`/static/${path}`, location.href).href } });
+const embeddedReader = document.getElementById('qrg-offline-reader');
+const overrides = embeddedReader
+  ? { wasmBinary: Uint8Array.from(atob(embeddedReader.textContent), char => char.charCodeAt(0)) }
+  : { locateFile: path => new URL(`/static/${path}`, location.href).href };
+prepareZXingModule({ overrides });
 
 export async function decode(data, t) {
   const value = data?.image;

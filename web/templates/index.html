@@ -44,6 +44,7 @@
         <span class="brand-name">QRG<span class="brand-period">.</span></span>
       </div>
       <div class="topbar-controls">
+      <!-- qrg-online <a id="download-offline" href="/QRG-offline.html" download title="下载离线版" data-i18n-title="下载离线版">{{ icon('download') | replace("\n", "") }}<span data-i18n="下载离线版">下载离线版</span></a> -->
       <div class="theme-control language-control">{{ icon('language') }}<label for="language" class="visually-hidden" data-i18n="语言">{{ t('语言') }}</label>{% set preference = request.args.get('lang') or request.cookies.get('qrg-language', 'auto') %}<select id="language" aria-label="{{ t('语言') }}" data-i18n-aria-label="语言"><option value="auto" data-i18n="跟随浏览器"{% if preference == 'auto' %} selected{% endif %}>{{ t('跟随浏览器') }}</option>{% for code, name in languages %}<option value="{{ code }}" lang="{{ code }}"{% if preference != 'auto' and code == locale %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
       <div class="theme-control">{{ icon('screen') }}<span class="visually-hidden" data-i18n="界面外观">{{ t("界面外观") }}</span><select id="theme" aria-label="{{ t("界面外观") }}" data-i18n-aria-label="界面外观"><option value="system" data-i18n="跟随系统">{{ t("跟随系统") }}</option><option value="light" data-i18n="浅色">{{ t("浅色") }}</option><option value="dark" data-i18n="深色">{{ t("深色") }}</option></select></div>
       </div>
