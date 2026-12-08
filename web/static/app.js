@@ -26,7 +26,7 @@
   const logoFile = $('logo-file');
   const numericSettings = new Set(['margin', 'size', 'logo_modules', 'logo_padding_modules']);
   const initial = {
-    content: 'https://example.com', color: '#000000', background: '#ffffff', transparent: false,
+    content: controls.content.placeholder, color: '#000000', background: '#ffffff', transparent: false,
     module_shape: 'tile', eye_shape: 'rounded', image_shape: 'square', margin: 4, error_correction: 'H', version: null,
     size: 1024, logo: null, logo_name: '', logo_crop: null, logo_modules: 5, logo_padding_modules: 1,
   };
