@@ -54,4 +54,4 @@ For printed materials or designs with a logo, keep good colour contrast and clea
 
 You can also run QRG's Web service on your own server or generate PNG and SVG files from the command line. In the self-hosted Web version, your QRG server processes the content and images.
 
-Setup, API and maintenance details are in [AGENTS.md](AGENTS.md).
+Setup, API and maintenance details are in [MAINTENANCE.md](MAINTENANCE.md).

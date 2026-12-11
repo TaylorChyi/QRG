@@ -4,14 +4,13 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.QRG_PLAYWRIGHT_MODULE || 'playwright-core');
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:8000';
-const executablePath = process.env.BROWSER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 async function ready(page) {
   await page.waitForFunction(() => !document.getElementById('download-png').disabled);
 }
 
 async function main() {
-  const browser = await chromium.launch({ headless: true, executablePath });
+  const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, locale: 'zh-CN' });
   const page = await context.newPage();
   const errors = [];

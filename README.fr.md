@@ -52,4 +52,4 @@ Pour l’impression ou l’ajout d’un logo, gardez un contraste suffisant et d
 
 Vous pouvez aussi exécuter le service web QRG sur votre serveur ou générer des fichiers PNG et SVG en ligne de commande. Dans la version web auto-hébergée, le contenu et les images sont traités par votre propre serveur QRG.
 
-Les informations sur l’installation, l’API et la maintenance figurent dans [AGENTS.md](AGENTS.md).
+Les informations sur l’installation, l’API et la maintenance figurent dans [MAINTENANCE.md](MAINTENANCE.md).

@@ -5,10 +5,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.QRG_PLAYWRIGHT_MODULE || 'playwright-core');
 
 async function main() {
-  const browser = await chromium.launch({
-    headless: true,
-    executablePath: process.env.BROWSER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  });
+  const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 900 }, acceptDownloads: true });
   const errors = [];
   let renderRequests = 0;

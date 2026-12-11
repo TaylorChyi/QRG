@@ -8,7 +8,6 @@ const { chromium } = require(process.env.QRG_PLAYWRIGHT_MODULE || '../build/brow
 
 const baseURL = process.env.QRG_SCREENSHOT_URL || 'https://qrg.taylorchyi.chatgpt.site/';
 const output = process.env.QRG_SCREENSHOT_DIR || path.resolve(__dirname, '../assets/screenshots');
-const executablePath = process.env.BROWSER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const locales = process.argv.slice(2).length ? process.argv.slice(2)
   : ['en', 'zh-TW', 'ja', 'ko', 'es', 'fr', 'de'];
 const allowed = new Set(['en', 'zh-TW', 'ja', 'ko', 'es', 'fr', 'de']);
@@ -123,7 +122,7 @@ async function capture(browser, locale) {
 
 async function main() {
   for (const locale of locales) assert.ok(allowed.has(locale), `unsupported locale: ${locale}`);
-  const browser = await chromium.launch({ headless: true, executablePath });
+  const browser = await chromium.launch({ headless: true });
   try {
     for (const locale of locales) await capture(browser, locale);
   } finally {

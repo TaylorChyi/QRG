@@ -6,7 +6,6 @@ const fs = require('node:fs/promises');
 const { chromium } = require(process.env.QRG_PLAYWRIGHT_MODULE || '../../build/browser-qa/node_modules/playwright-core');
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:8765';
-const executablePath = process.env.BROWSER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 async function ready(page) {
   await page.waitForFunction(() => {
@@ -35,7 +34,7 @@ async function siteCall(page, route, payload) {
 }
 
 async function main() {
-  const browser = await chromium.launch({ headless: true, executablePath });
+  const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ locale: 'zh-CN', acceptDownloads: true,
     viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();

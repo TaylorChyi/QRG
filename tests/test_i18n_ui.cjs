@@ -17,8 +17,7 @@ async function chooseLanguage(page, code) {
 }
 
 async function main() {
-  const browser = await chromium.launch({ headless: true,
-    executablePath: process.env.BROWSER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+  const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ locale: 'en-GB', acceptDownloads: true });
   const page = await context.newPage();
   const errors = [];

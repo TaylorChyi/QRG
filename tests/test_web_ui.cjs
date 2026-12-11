@@ -5,7 +5,6 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.QRG_PLAYWRIGHT_MODULE || 'playwright-core');
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:8000';
-const browserPath = process.env.BROWSER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const sizes = [
   [1440, 900], [1280, 720], [1024, 768], [800, 600],
   [768, 1024], [390, 844], [375, 667], [320, 568], [844, 390], [667, 375],
@@ -46,7 +45,7 @@ async function geometry(page) {
 }
 
 async function main() {
-  const browser = await chromium.launch({ headless: true, executablePath: browserPath,  });
+  const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ locale: 'zh-CN', acceptDownloads: true });
   const page = await context.newPage();
   const errors = [];

@@ -6,7 +6,6 @@ const fs = require('node:fs/promises');
 const { chromium } = require(process.env.QRG_PLAYWRIGHT_MODULE || 'playwright-core');
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:8000';
-const browserPath = process.env.BROWSER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const content = 'https://newcall.5gnewcall.cn/basicservice/#/pages/promotion/premium?channel=300677&activityCode=QGtonghuazunxianghuodong';
 const renderRequest = request => new URL(request.url()).pathname === '/api/render';
 
@@ -19,7 +18,7 @@ async function ready(page) {
 }
 
 async function main() {
-  const browser = await chromium.launch({ headless: true, executablePath: browserPath });
+  const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ locale: 'zh-CN', acceptDownloads: true, viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
   const errors = [];

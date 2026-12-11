@@ -52,4 +52,4 @@ QRG 是線上 QR Code 製作工具。貼上連結或輸入文字，調整設計�
 
 除了線上使用，也可以在自己的伺服器執行 QRG 網頁服務，或透過命令列產生 PNG、SVG。自行架設的網頁版會由你的 QRG 伺服器處理內容與圖片。
 
-安裝、API 與維護說明見 [AGENTS.md](AGENTS.md)。
+安裝、API 與維護說明見 [MAINTENANCE.md](MAINTENANCE.md)。

@@ -5,14 +5,13 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.QRG_PLAYWRIGHT_MODULE || 'playwright-core');
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:8000';
-const browserPath = process.env.BROWSER_EXECUTABLE_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 async function ready(page) {
   await page.waitForFunction(() => !document.querySelector('#decode-qr').disabled, null, { timeout: 20000 });
 }
 
 async function main() {
-  const browser = await chromium.launch({ headless: true, executablePath: browserPath });
+  const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1280, height: 720 } });
   const page = await context.newPage();
   const errors = [];

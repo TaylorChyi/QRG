@@ -52,4 +52,4 @@ Si vas a imprimir el código o añadir un logotipo, conserva un buen contraste y
 
 También puedes ejecutar el servicio web de QRG en tu servidor o crear archivos PNG y SVG desde la línea de comandos. En la versión web alojada por ti, tu servidor QRG procesa el contenido y las imágenes.
 
-Los detalles de instalación, API y mantenimiento están en [AGENTS.md](AGENTS.md).
+Los detalles de instalación, API y mantenimiento están en [MAINTENANCE.md](MAINTENANCE.md).

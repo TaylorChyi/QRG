@@ -52,4 +52,4 @@ Für den Druck oder bei Verwendung eines Logos sollten Sie auf hohen Kontrast un
 
 Sie können den QRG-Webdienst auch auf Ihrem eigenen Server betreiben oder PNG- und SVG-Dateien über die Kommandozeile erzeugen. In der selbst gehosteten Webversion verarbeitet Ihr eigener QRG-Server Inhalte und Bilder.
 
-Hinweise zu Einrichtung, API und Wartung finden Sie in [AGENTS.md](AGENTS.md).
+Hinweise zu Einrichtung, API und Wartung finden Sie in [MAINTENANCE.md](MAINTENANCE.md).
