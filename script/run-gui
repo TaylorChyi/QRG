@@ -9,7 +9,7 @@ APP="$ROOT/build/QRG.app"
 BIN="$APP/Contents/MacOS/QRG"
 mkdir -p "$ROOT/build"
 STAGING=$(mktemp -d "$ROOT/build/.qrg-gui.XXXXXX")
-trap 'rm -rf -- "$STAGING"' EXIT
+trap '[[ -e "$STAGING/Previous.app" ]] || rm -rf -- "$STAGING"' EXIT
 CANDIDATE="$STAGING/QRG.app"
 NEW_BIN="$CANDIDATE/Contents/MacOS/QRG"
 mkdir -p "$CANDIDATE/Contents/MacOS" "$CANDIDATE/Contents/Resources"
@@ -36,24 +36,7 @@ cat > "$CANDIDATE/Contents/Info.plist" <<'EOF'
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 EOF
-codesign --force --sign "$("$ROOT/script/mac-sign-identity" "$APP")" "$CANDIDATE"
-codesign --verify --deep --strict "$CANDIDATE"
-if [[ -d "$APP" ]]; then
-  if [[ -n "$(/usr/sbin/lsof -t "$BIN" 2>/dev/null)" ]]; then
-    echo "QRG is running from $APP. Close it after its current work finishes, then rebuild." >&2
-    exit 1
-  fi
-  old_team=$(codesign -dv --verbose=2 "$APP" 2>&1 | sed -n 's/^TeamIdentifier=//p' | head -n 1)
-  if [[ -n "$old_team" && "$old_team" != 'not set' ]]; then
-    old_requirement=$(codesign -dr - "$APP" 2>&1 | sed -n 's/^designated => //p')
-    codesign --verify --deep --strict -R="$old_requirement" "$CANDIDATE"
-  fi
-  mv "$APP" "$STAGING/Previous.app"
-fi
-if ! mv "$CANDIDATE" "$APP"; then
-  if [[ -d "$STAGING/Previous.app" ]]; then mv "$STAGING/Previous.app" "$APP"; fi
-  exit 1
-fi
+"$ROOT/native/shared/mac-update.sh" "$CANDIDATE" "$APP" local.qrg.app
 rm -rf -- "$STAGING"
 trap - EXIT
 if [[ "${1:-}" != "--build-only" ]]; then
