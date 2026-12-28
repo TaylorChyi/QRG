@@ -2,6 +2,10 @@
 set -euo pipefail
 
 if [[ -n "${QRG_MAC_SIGN_IDENTITY:-}" ]]; then
+  if [[ "$QRG_MAC_SIGN_IDENTITY" == - && -z "${CI:-}" ]]; then
+    echo 'Ad hoc signing is unavailable for local QRG apps.' >&2
+    exit 1
+  fi
   printf '%s\n' "$QRG_MAC_SIGN_IDENTITY"
 elif [[ -n "${CI:-}" ]]; then
   printf '%s\n' -
@@ -13,11 +17,8 @@ else
   elif [[ -n "$identities" ]]; then
     echo 'Multiple Apple Development identities found. Set QRG_MAC_SIGN_IDENTITY explicitly.' >&2
     exit 1
-  elif [[ -d "${1:-}" ]]; then
-    echo 'No usable signing identity. Keeping the existing QRG app.' >&2
-    exit 1
   else
-    echo 'No Apple Development signing identity available. Using ad hoc signing.' >&2
-    printf '%s\n' -
+    echo 'No usable Apple Development identity. The local QRG app was not replaced.' >&2
+    exit 1
   fi
 fi
