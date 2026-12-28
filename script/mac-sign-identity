@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+
+if [[ -n "${QRG_MAC_SIGN_IDENTITY:-}" ]]; then
+  printf '%s\n' "$QRG_MAC_SIGN_IDENTITY"
+elif [[ -n "${CI:-}" ]]; then
+  printf '%s\n' -
+else
+  identities=$(security find-identity -v -p codesigning | \
+    sed -nE '/CSSMERR_/d; s/^[[:space:]]*[0-9]+\) ([[:xdigit:]]{40}) "Apple Development: .*"$/\1/p')
+  if [[ $(printf '%s\n' "$identities" | sed '/^$/d' | wc -l) -eq 1 ]]; then
+    printf '%s\n' "$identities"
+  elif [[ -n "$identities" ]]; then
+    echo 'Multiple Apple Development identities found. Set QRG_MAC_SIGN_IDENTITY explicitly.' >&2
+    exit 1
+  elif [[ -d "${1:-}" ]]; then
+    echo 'No usable signing identity. Keeping the existing QRG app.' >&2
+    exit 1
+  else
+    echo 'No Apple Development signing identity available. Using ad hoc signing.' >&2
+    printf '%s\n' -
+  fi
+fi
